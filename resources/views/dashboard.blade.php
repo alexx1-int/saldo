@@ -21,7 +21,38 @@
         <strong>@money($spent) <small>BYN</small></strong>
     </section>
 </div>
-<div>
+@foreach($alerts as $alert)
+    <p class="notice"><i data-lucide="bell"></i>{{ $alert }}</p>
+@endforeach
+<div class="dashboard">
+    <section class="panel">
+        <div class="between">
+            <h2>Расходы по категориям</h2>
+            <a class="link" href="{{ route('categories.index',$period) }}">Лимиты <i data-lucide="arrow-right"></i></a>
+        </div>
+        @if($spent)
+            <div class="analysis">
+                <div class="donut">
+                    <canvas width="500" height="500" data-parts="{{ $expenses->pluck('total')->toJson() }}" aria-label="Доли расходов"></canvas>
+                    <div><strong>@money($spent)</strong><p class="muted">BYN</p></div>
+                </div>
+                <div class="legend">
+                    @foreach ($expenses as $item)
+                        <a href="{{ route('transactions.index',$period + ['category'=>$item->id]) }}">
+                            <span class="dot"></span>
+                            <span class="truncate">{{ $item->name }}</span>
+                            <span class="muted">{{ round($item->total * 100 / $spent) }}%</span>
+                            <strong>@money($item->total)</strong>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @else
+            <div class="empty">Добавьте расход, чтобы увидеть распределение по категориям.
+                <a class="link mt-4" href="{{ route('categories.create') }}">Создать категорию</a>
+            </div>
+        @endif
+    </section>
     <section class="panel">
         <div class="between mb-5">
             <h2>Мои цели</h2>

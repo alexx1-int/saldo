@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Support\BudgetMonth;
+use App\Support\Money;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -25,6 +26,21 @@ class DashboardController extends Controller
         $recent = $user->transactions()->with('category')->whereBetween('date', $range)
             ->orderByDesc('date')->orderByDesc('id')->limit(5)->get();
 
-        return view('dashboard', compact('month', 'expenses', 'spent', 'income', 'goals', 'recent'));
+        $alerts = [];
+        foreach ($expenses as $item) {
+            if ($item->limit_minor && $item->total >= $item->limit_minor) {
+                $excess = $item->total - $item->limit_minor;
+                $alerts[] = '«'.$item->name.'» — '.($excess
+                    ? 'лимит превышен на '.Money::format($excess).' BYN'
+                    : 'месячный лимит исчерпан');
+            }
+        }
+        foreach ($goals as $goal) {
+            if ($goal->progress() === 100) {
+                $alerts[] = 'Цель «'.$goal->name.'» достигнута';
+            }
+        }
+
+        return view('dashboard', compact('month', 'expenses', 'spent', 'income', 'goals', 'recent', 'alerts'));
     }
 }

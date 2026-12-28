@@ -1,6 +1,14 @@
-import { createIcons, ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus, Target, Check, Pencil, ArrowDownLeft, ArrowUpRight } from 'lucide';
+import {
+    createIcons, Wallet, ChevronDown, ChevronLeft, ChevronRight, LogOut, CalendarDays, ArrowLeft,
+    ArrowRight, Plus, ArrowDownLeft, ArrowUpRight, Trash2, Bell, Pencil, Target, Check, Coffee,
+    ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus,
+} from 'lucide';
 
-createIcons({ icons: { ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus, Target, Check, Pencil, ArrowDownLeft, ArrowUpRight } });
+createIcons({ icons: {
+    Wallet, ChevronDown, ChevronLeft, ChevronRight, LogOut, CalendarDays, ArrowLeft, ArrowRight,
+    Plus, ArrowDownLeft, ArrowUpRight, Trash2, Bell, Pencil, Target, Check, Coffee, ShoppingBasket,
+    ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus,
+} });
 
 const month = document.querySelector('[data-month]');
 month?.addEventListener('change', () => {
@@ -24,3 +32,25 @@ document.querySelectorAll('form[data-confirm]').forEach(form => {
         if (!window.confirm(form.dataset.confirm)) event.preventDefault();
     });
 });
+
+const chart = document.querySelector('[data-parts]');
+if (chart) {
+    const palette = ['#137e65', '#90c28b', '#f3bd55', '#7889da', '#ed9377', '#60b2c5'];
+    const values = JSON.parse(chart.dataset.parts);
+    const total = values.reduce((sum, value) => sum + value, 0);
+    const colors = document.querySelectorAll('.legend .dot');
+    const context = chart.getContext('2d');
+    context.lineWidth = 68;
+    let angle = -Math.PI / 2;
+    values.forEach((value, i) => {
+        const color = palette[i] ?? 'hsl(' + (i * 137.5 % 360) + ' 55% 52%)';
+        const arc = 2 * Math.PI * value / total;
+        const gap = values.length === 1 ? 0 : Math.min(arc / 6, 0.012);
+        colors[i].style.background = color;
+        context.beginPath();
+        context.strokeStyle = color;
+        context.arc(250, 250, 213, angle + gap, angle + arc - gap);
+        context.stroke();
+        angle += arc;
+    });
+}
