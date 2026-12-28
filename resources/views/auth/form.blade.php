@@ -22,6 +22,12 @@
             <button class="btn">{{ $register ? 'Зарегистрироваться' : 'Войти' }}<i data-lucide="arrow-right"></i></button>
         </form>
         <a class="link mt-5" href="{{ route($register ? 'login' : 'register') }}">{{ $register ? 'Уже есть аккаунт? Войти' : 'Создать аккаунт' }}</a>
+        @if (!$register && app()->environment('local'))
+            <div class="demo">
+                <p>Демо с примерами операций</p>
+                <button type="button" class="link" data-demo>Заполнить данные для входа</button>
+            </div>
+        @endif
     </section>
 </div>
 @endsection

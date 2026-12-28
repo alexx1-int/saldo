@@ -108,3 +108,4 @@ input:focus,select:focus { outline:3px solid #d6efe7; border-color:#118165; }
 .welcome .mark b { background:#135843; }
 .welcome h1 { margin:75px 0 20px; font-size:clamp(31px,3.6vw,36px); }
 .welcome p { color:#d7efe5; font-size:17px; max-width:300px; line-height:1.65; }
+.demo { border-top:1px solid var(--line); padding-top:20px; margin-top:25px; font-size:14px; color:var(--muted); }

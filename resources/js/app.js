@@ -10,6 +10,11 @@ createIcons({ icons: {
     ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus,
 } });
 
+document.querySelector('[data-demo]')?.addEventListener('click', () => {
+    document.getElementById('email').value = 'demo@example.test';
+    document.getElementById('password').value = 'Budget2026';
+});
+
 const month = document.querySelector('[data-month]');
 month?.addEventListener('change', () => {
     if (!month.value || !month.validity.valid) return;
