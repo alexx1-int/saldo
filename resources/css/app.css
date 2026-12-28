@@ -1,3 +1,63 @@
+@import '@fontsource-variable/manrope';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --ink: #172f2b;
+    --green: #086c56;
+    --muted: #627772;
+    --line: #e2eae6;
+}
+body { background:#f4f7f5; color:var(--ink); font: 500 15px/1.5 'Manrope Variable', sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.shell { width:min(1160px,93%); margin:auto; }
+main { padding:34px 0 64px; }
+header { background:white; border-bottom:1px solid var(--line); }
+.top, nav, .brand, .account summary, .between, .btn, .link, .notice { display:flex; align-items:center; gap:12px; }
+.top { min-height:76px; gap:65px; }
+.brand { font-size:24px; font-weight:800; letter-spacing:-1.1px; gap:10px; }
+.mark { width:35px; height:35px; display:flex; align-items:end; justify-content:center; gap:3px; padding:8px; border-radius:11px; background:var(--green); }
+.mark b { background:#e9ffcf; width:4px; height:50%; border-radius:2px; }
+.mark b:nth-child(2) { height:76%; }
+.mark b:last-child { height:100%; }
+nav { gap:8px; }
+nav a { font-size:14px; padding:10px 16px; border-radius:10px; color:var(--muted); font-weight:700; }
+nav a:hover, nav a[aria-current] { background:#e7f4ed; color:var(--green); }
+svg { width:18px; height:18px; flex-shrink:0; }
+.account { margin-left:auto; position:relative; }
+.account summary { cursor:pointer; font-weight:700; font-size:14px; }
+summary::-webkit-details-marker { display:none; }
+.user { max-width:155px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.avatar { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dbecdb; color:#255742; flex-shrink:0; font-weight:800; }
+.dropdown { position:absolute; z-index:5; right:0; top:50px; border-radius:16px; background:white; padding:20px; box-shadow:0 12px 40px #122e2826; width:250px; }
+h1,h2 { font-weight:800; letter-spacing:-.04em; line-height:1.2; }
+h1 { font-size:32px; }
+h2 { font-size:20px; }
+.btn { background:var(--green); border-radius:11px; padding:12px 18px; color:white; font-weight:700; font-size:14px; gap:8px; min-height:46px; justify-content:center; }
+.btn:hover { background:#075543; }
+.secondary { background:white; border:1px solid #d6e0db; color:var(--ink); }
+.secondary:hover { background:#f2f7f3; }
+.panel { background:white; border:1px solid var(--line); border-radius:19px; padding:24px; box-shadow:0 2px 3px #213c3104; min-width:0; }
+.between { justify-content:space-between; }
+.welcome { position:relative; overflow:hidden; isolation:isolate; color:white; background:linear-gradient(110deg,#093e36,#106650); border:0; }
+.welcome::after { content:""; position:absolute; z-index:-1; width:410px; height:410px; top:-85px; right:-235px; transform:rotate(32deg) scaleX(.8); background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#ade6bc38 11px 12px); border-radius:50%; }
+.notice { padding:12px 18px; margin-bottom:20px; background:#fff4d7; color:#87520d; border:1px solid #f6e5bb; font-weight:650; font-size:14px; border-radius:12px; }
+.notice.success { background:#dcf4e9; border-color:#c3eada; color:#125f49; }
+.notice.error { background:#fff1f1; border-color:#f8cece; }
+.muted { color:var(--muted); font-size:13px; }
+.link { display:inline-flex; gap:6px; font-size:14px; color:var(--green); font-weight:750; flex-shrink:0; }
+.link:hover { text-decoration:underline; }
+.link:not([href]):is(a) { color:#869b95; }
+.danger,.error { color:#ae3827; }
+.error { margin-top:4px; font-size:14px; }
+.stack { display:grid; gap:19px; }
+.field label { display:block; font-size:14px; font-weight:700; margin-bottom:7px; }
+input,select { width:100%; min-width:0; height:46px; border:1px solid #cedbd5; border-radius:10px; background:white; padding:0 12px; }
+input:focus,select:focus { outline:3px solid #d6efe7; border-color:#118165; }
+.auth { display:grid; grid-template-columns:1fr 1fr; margin:clamp(10px,8vh,95px) auto; background:white; max-width:955px; border-radius:28px; overflow:hidden; box-shadow:0 14px 60px #12382b0c; }
+.welcome,.login { padding:clamp(30px,5vw,65px); }
+.welcome::after { top:auto; bottom:-300px; right:-340px; width:850px; height:670px; opacity:.7; }
+.welcome .mark { background:#ccf0b0; }
+.welcome .mark b { background:#135843; }
+.welcome h1 { margin:75px 0 20px; font-size:clamp(31px,3.6vw,36px); }
+.welcome p { color:#d7efe5; font-size:17px; max-width:300px; line-height:1.65; }
