@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\GoalController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,4 +20,6 @@ Route::middleware('auth')->group(function () {
         ->middlewareFor(['edit', 'update', 'destroy'], 'can:manage,transaction');
     Route::resource('categories', CategoryController::class)->except('show')
         ->middlewareFor(['edit', 'update', 'destroy'], 'can:manage,category');
+    Route::resource('goals', GoalController::class)->except('show')
+        ->middlewareFor(['edit', 'update', 'destroy'], 'can:manage,goal');
 });

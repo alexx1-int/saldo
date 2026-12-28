@@ -1,6 +1,6 @@
-import { createIcons, ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus } from 'lucide';
+import { createIcons, ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus, Target, Check, Pencil } from 'lucide';
 
-createIcons({ icons: { ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus } });
+createIcons({ icons: { ChevronDown, LogOut, ArrowRight, Wallet, ChevronLeft, ChevronRight, CalendarDays, ArrowLeft, Plus, Trash2, Coffee, ShoppingBasket, ShoppingBag, Briefcase, Popcorn, HeartPulse, House, Bus, Target, Check, Pencil } });
 
 const month = document.querySelector('[data-month]');
 month?.addEventListener('change', () => {

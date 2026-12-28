@@ -60,10 +60,13 @@ h2 { font-size:20px; }
 .muted,.tag { color:var(--muted); font-size:13px; }
 .tag { display:inline-block; padding:1px 5px; border-radius:5px; background:#f0f3f2; }
 .link { display:inline-flex; gap:6px; font-size:14px; color:var(--green); font-weight:750; flex-shrink:0; }
-.link:hover { text-decoration:underline; }
+.link:hover,.goal:hover { text-decoration:underline; }
 .link:not([href]):is(a) { color:#869b95; }
 .danger,.error { color:#ae3827; }
 .error { margin-top:4px; font-size:14px; }
+.goal { display:block; font-size:14px; }
+.goal + .goal { margin-top:19px; }
+.goal b { color:var(--green); }
 .track { width:100%; height:7px; margin:9px 0 6px; background:#eaf0ee; border-radius:15px; overflow:hidden; }
 .track div { height:100%; background:#169475; border-radius:15px; }
 .track .over { background:#e6894a; }
