@@ -57,7 +57,8 @@ h2 { font-size:20px; }
 .notice.success { background:#dcf4e9; border-color:#c3eada; color:#125f49; }
 .notice.error { background:#fff1f1; border-color:#f8cece; }
 .dashboard { grid-template-columns:1.6fr 1fr; }
-.muted { color:var(--muted); font-size:13px; }
+.muted,.tag { color:var(--muted); font-size:13px; }
+.tag { display:inline-block; padding:1px 5px; border-radius:5px; background:#f0f3f2; }
 .link { display:inline-flex; gap:6px; font-size:14px; color:var(--green); font-weight:750; flex-shrink:0; }
 .link:hover { text-decoration:underline; }
 .link:not([href]):is(a) { color:#869b95; }
@@ -70,6 +71,8 @@ h2 { font-size:20px; }
 .row + .row { border-top:1px solid var(--line); }
 .row:hover strong { text-decoration:underline; }
 .row > svg { color:#8ba19b; width:16px; }
+.amount { text-align:right; }
+.amount small { font-size:12px; }
 .empty { padding:42px 12px; color:var(--muted); text-align:center; display:grid; justify-items:center; }
 .edit-wrap { max-width:600px; margin:auto; }
 .edit-wrap .panel { padding:32px; }
