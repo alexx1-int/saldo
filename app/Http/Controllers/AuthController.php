@@ -23,7 +23,7 @@ class AuthController extends Controller
         Auth::login(User::create($data));
         $request->session()->regenerate();
 
-        return to_route('dashboard')->with('success', 'Аккаунт создан.');
+        return to_route('dashboard')->with('success', 'Аккаунт создан. Добавьте первую категорию.');
     }
 
     public function login(Request $request): RedirectResponse

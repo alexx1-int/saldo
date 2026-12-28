@@ -12,7 +12,7 @@
         <div class="shell top">
             <a class="brand" href="{{ route('dashboard') }}"><x-logo /></a>
             <nav aria-label="Разделы">
-                @foreach (['dashboard'=>'Обзор'] as $name=>$label)
+                @foreach (['dashboard'=>'Обзор', 'categories'=>'Категории'] as $name=>$label)
                     <a href="{{ route($name === 'dashboard' ? $name : $name.'.index') }}"
                        @if(request()->routeIs($name, $name.'.*')) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach

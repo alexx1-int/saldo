@@ -24,4 +24,18 @@ class Category extends Model
     {
         return $this->type === 'expense';
     }
+
+    public function icon(): string
+    {
+        return match ($this->name) {
+            'Продукты' => 'shopping-basket',
+            'Транспорт' => 'bus',
+            'Жильё' => 'house',
+            'Отдых' => 'popcorn',
+            'Кафе' => 'coffee',
+            'Здоровье' => 'heart-pulse',
+            'Покупки' => 'shopping-bag',
+            default => $this->isExpense() ? 'wallet' : 'briefcase',
+        };
+    }
 }
