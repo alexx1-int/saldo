@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Support\BudgetMonth;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class DashboardController extends Controller
+{
+    public function __invoke(Request $request): View
+    {
+        $month = BudgetMonth::selected($request);
+        $user = $request->user();
+        $range = [$month->toDateString(), $month->endOfMonth()->toDateString()];
+        $categories = $user->categories()
+            ->withSum(['transactions as total' => fn ($q) => $q->whereBetween('date', $range)], 'amount_minor')
+            ->get();
+        $expenses = $categories->filter(fn (Category $item) => $item->isExpense())
+            ->where('total', '>', 0)->sortByDesc('total')->values();
+        $spent = $expenses->sum('total');
+        $income = $categories->where('type', 'income')->sum('total');
+        $goals = $user->goals()->latest('id')->get();
+        $recent = $user->transactions()->with('category')->whereBetween('date', $range)
+            ->orderByDesc('date')->orderByDesc('id')->limit(5)->get();
+
+        return view('dashboard', compact('month', 'expenses', 'spent', 'income', 'goals', 'recent'));
+    }
+}
