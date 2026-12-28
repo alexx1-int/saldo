@@ -16,11 +16,26 @@ class TransactionController extends Controller
     public function index(Request $request): View
     {
         $month = BudgetMonth::selected($request);
-        $transactions = $request->user()->transactions()->with(['category', 'tags'])
-            ->whereBetween('date', [$month->toDateString(), $month->endOfMonth()->toDateString()])
-            ->orderByDesc('date')->orderByDesc('id')->get();
+        $categories = $request->user()->categories()->orderBy('name')->get();
+        $category = $request->integer('category');
+        $sort = $request->query('sort') === 'amount' ? 'amount' : 'date';
+        $search = is_string($request->query('search')) ? mb_substr(trim($request->query('search')), 0, 100) : '';
+        $query = $request->user()->transactions()->with(['category', 'tags'])
+            ->whereBetween('date', [$month->toDateString(), $month->endOfMonth()->toDateString()]);
+        if ($category) {
+            $query->where('category_id', $category);
+        }
+        if ($search !== '') {
+            $query->getConnection()->getPdo()->sqliteCreateFunction('fold', fn ($s) => mb_strtolower($s ?? ''), 1);
+            $query->where(function ($q) use ($search) {
+                $q->whereRaw('instr(fold(description), fold(?)) > 0', [$search])
+                    ->orWhereHas('tags', fn ($tag) => $tag->whereRaw('instr(fold(name), fold(?)) > 0', [$search]));
+            });
+        }
+        $transactions = $query->orderByDesc($sort === 'amount' ? 'amount_minor' : 'date')
+            ->orderByDesc('id')->paginate(10)->withQueryString();
 
-        return view('transactions.index', compact('transactions', 'month'));
+        return view('transactions.index', compact('transactions', 'month', 'search', 'categories', 'category', 'sort'));
     }
 
     public function create(Request $request): View

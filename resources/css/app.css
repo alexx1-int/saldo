@@ -13,7 +13,7 @@ body { background:#f4f7f5; color:var(--ink); font: 500 15px/1.5 'Manrope Variabl
 .shell { width:min(1160px,93%); margin:auto; }
 main { padding:34px 0 64px; }
 header { background:white; border-bottom:1px solid var(--line); }
-.top, nav, .brand, .account summary, .toolbar, .between, .btn, .link, .row, .notice, .month, .month label { display:flex; align-items:center; gap:12px; }
+.top, nav, .brand, .account summary, .toolbar, .between, .btn, .link, .row, .notice, .filters, .month, .month label { display:flex; align-items:center; gap:12px; }
 .top { min-height:76px; gap:65px; }
 .brand { font-size:24px; font-weight:800; letter-spacing:-1.1px; gap:10px; }
 .mark { width:35px; height:35px; display:flex; align-items:end; justify-content:center; gap:3px; padding:8px; border-radius:11px; background:var(--green); }
@@ -80,6 +80,9 @@ h2 { font-size:20px; }
 .field label { display:block; font-size:14px; font-weight:700; margin-bottom:7px; }
 input,select { width:100%; min-width:0; height:46px; border:1px solid #cedbd5; border-radius:10px; background:white; padding:0 12px; }
 input:focus,select:focus { outline:3px solid #d6efe7; border-color:#118165; }
+.filters { margin-bottom:12px; }
+.filters input { flex:1; }
+.filters select { width:23%; }
 .auth { display:grid; grid-template-columns:1fr 1fr; margin:clamp(10px,8vh,95px) auto; background:white; max-width:955px; border-radius:28px; overflow:hidden; box-shadow:0 14px 60px #12382b0c; }
 .welcome,.login { padding:clamp(30px,5vw,65px); }
 .welcome::after { top:auto; bottom:-300px; right:-340px; width:850px; height:670px; opacity:.7; }
